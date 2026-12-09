@@ -1,0 +1,431 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #080b09;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1, p {
+    display: none;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    border: none;
+    background: #355c32;
+    image-rendering: pixelated;
+}
+
+/* TELA DAS CUTSCENES */
+#cutscene {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #080908;
+    z-index: 3000;
+    overflow: hidden;
+    transition: opacity 0.6s ease;
+    opacity: 1;
+}
+
+/* IMAGEM DE FUNDO */
+#cutscene-background {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ÁREA DOS DIÁLOGOS */
+#cutscene-dialogue {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 190px;
+    padding: 25px 8%;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.95) 25%
+    );
+    color: white;
+    text-align: left;
+}
+
+/* NOME DO PERSONAGEM */
+#cutscene-speaker {
+    color: #a52a35;
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+/* TEXTO */
+#cutscene-text {
+    display: block;
+    color: #dedede;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 900px;
+}
+
+/* BOTÃO */
+#cutscene-next {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #641d27;
+    color: white;
+    border: 1px solid #a52a35;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+#cutscene-next:hover {
+    background: #a52a35;
+}
+
+#cutscene.fade-out {
+    opacity: 0;
+}
+
+#cutscene.fade-in {
+    opacity: 1;
+}
+
+/* REVELAÇÃO DO VOID */
+#void-reveal {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #050505;
+    z-index: 1001;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#void-reveal h1 {
+    display: block;
+    color: #a52a35;
+    font-size: 90px;
+    letter-spacing: 18px;
+    text-shadow: 0 0 25px #a52a35;
+}
+
+#void-reveal p {
+    display: block;
+    color: #aaaaaa;
+    font-size: 20px;
+    letter-spacing: 10px;
+    margin-top: 15px;
+}
+
+/* TELA DE TÍTULO */
+#title-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.75)),
+    url("assets/fundos/titulo.png") center / cover no-repeat;
+   transition: opacity 1.2s ease;
+}
+
+#title-screen h1 {
+    display: block;
+    color: #a52a35;
+    font-size: 65px;
+    letter-spacing: 10px;
+    text-shadow: 0 0 25px #a52a35;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: title-appear 2.5s ease forwards,
+           title-glow 3s ease-in-out 2.5s infinite;
+}
+
+#new-game {
+    padding: 16px 45px;
+    background: #641d27;
+    color: white;
+    border: 1px solid #a52a35;
+    font-size: 18px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#new-game:hover {
+    background: #a52a35;
+    box-shadow: 0 0 20px #a52a35;
+}
+
+/* NÉVOA DA TELA DE TÍTULO */
+#title-fog {
+    position: absolute;
+    inset: -20%;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 20% 50%,
+            rgba(180, 180, 180, 0.12),
+            transparent 45%),
+        radial-gradient(ellipse at 75% 40%,
+            rgba(160, 160, 160, 0.10),
+            transparent 50%),
+        radial-gradient(ellipse at 50% 80%,
+            rgba(190, 190, 190, 0.08),
+            transparent 45%);
+
+    filter: blur(35px);
+    animation: fog-movement 18s ease-in-out infinite alternate;
+}
+
+@keyframes fog-movement {
+    0% {
+        transform: translate(-4%, 2%) scale(1);
+    }
+
+    50% {
+        transform: translate(3%, -2%) scale(1.08);
+    }
+
+    100% {
+        transform: translate(-2%, 3%) scale(1.03);
+    }
+}
+
+#title-screen h1,
+#new-game {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: button-appear 1.5s ease 1.5s forwards;
+}
+
+/* AJUSTE DO CANVAS DE PARTÍCULAS */
+#title-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    background: transparent;
+}
+
+@keyframes title-appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes title-glow {
+    0%, 100% {
+        text-shadow: 0 0 18px rgba(165, 42, 53, 0.6);
+    }
+
+    50% {
+        text-shadow: 0 0 35px rgba(165, 42, 53, 1);
+    }
+}
+
+@keyframes button-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#title-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* HUD DO VOID */
+#player-hud {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1500;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* RETRATO */
+#hud-portrait {
+    width: 85px;
+    height: 85px;
+    border: 3px solid #574044;
+    background: #080808;
+    box-shadow: 0 0 10px #000;
+    overflow: hidden;
+}
+
+#hud-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+
+/* ATRIBUTOS */
+#hud-stats {
+    width: 190px;
+    padding-top: 5px;
+}
+
+/* TEXTO DA VIDA */
+.hud-health-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    text-shadow: 2px 2px 3px black;
+}
+
+.hud-health-text span:first-child {
+    color: #e52b35;
+    font-size: 25px;
+}
+
+/* BARRA DE VIDA */
+.health-bar {
+    width: 100%;
+    height: 13px;
+    margin-top: 4px;
+    background: #26090c;
+    border: 1px solid #8d3038;
+    box-shadow: 0 0 5px black;
+}
+
+#health-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#ff5555, #a50012);
+}
+
+#game-over {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 0, 8, 0.96);
+    z-index: 9999;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    text-align: center;
+}
+
+#game-over h1 {
+    display: block;
+    color: #c00030;
+    font-size: 48px;
+    text-shadow: 0 0 20px #ff0033;
+}
+
+#game-over p {
+    display: block;
+    color: #aaa;
+    font-size: 20px;
+}
+
+#retry-button {
+    margin-top: 25px;
+    padding: 15px 35px;
+    background: #800020;
+    color: white;
+    border: 2px solid #ff1744;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#retry-button:hover {
+    background: #c00030;
+}
+
+#ending-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #030205;
+    z-index: 10000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+#ending-screen h1 {
+    display: block;
+    color: #ff0033;
+    font-size: 58px;
+    text-shadow: 0 0 10px #ff0033, 0 0 30px #ff0033;
+    margin-bottom: 10px;
+}
+
+#ending-screen p {
+    display: block;
+    color: white;
+    font-size: 24px;
+    letter-spacing: 8px;
+}
+
+#ending-screen span {
+    color: #888;
+    font-size: 16px;
+    margin-top: 35px;
+}

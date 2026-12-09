@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lost Scroll</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="title-screen">
+        <div id="title-fog"></div>
+        <canvas id="title-particles"></canvas>
+
+    <h1>THE LOST SCROLL</h1>
+
+    <button id="new-game">
+        NOVO JOGO
+    </button>
+</div>
+
+    <div id="game-over">
+    <h1>VOID FOI DERROTADO</h1>
+    <p>A escuridão consumiu o último guerreiro.</p>
+    <button id="retry-button">TENTAR NOVAMENTE</button>
+</div>
+
+<div id="ending-screen">
+    <h1>FIM DA PRÉVIA</h1>
+    <p>THE LOST SCROLL</p>
+    <span>Uma nova jornada está por vir...</span>
+</div>
+
+    <div id="game-container">
+        <div id="cutscene">
+    <div id="cutscene-background"></div>
+
+    <div id="cutscene-dialogue">
+        <h2 id="cutscene-speaker"></h2>
+        <p id="cutscene-text"></p>
+
+        <button id="cutscene-next">CONTINUAR</button>
+    </div>
+    <div id="void-reveal">
+    <h1>VOID</h1>
+    <p>O VAZIO</p>
+</div>
+</div>
+
+<div id="player-hud">
+
+    <div id="hud-portrait">
+        <img src="assets/personagem/void.png" alt="Void">
+    </div>
+
+    <div id="hud-stats">
+
+        <div class="hud-health-text">
+            <span>♥</span>
+            <span id="health-text">100 / 100</span>
+        </div>
+
+        <div class="health-bar">
+            <div id="health-fill"></div>
+        </div>
+
+    </div>
+
+</div>
+
+        <canvas id="game" width="800" height="500"></canvas>
+    </div>
+
+    <script src="cutscenes/intro.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
